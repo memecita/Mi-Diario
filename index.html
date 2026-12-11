@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4d9ff">
+  <meta name="description" content="Mi archivo personal: diario, libros y fotos. Todo lo que quiero guardar.">
+  <title>Mi archivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <span class="eyebrow">TU ESPACIO PERSONAL</span>
+      <div class="auth-mark">✳</div>
+      <h1 id="authTitle">Entrá a <em>Mi archivo.</em></h1>
+      <p id="authDescription">Iniciá sesión para encontrar todas tus cosas guardadas.</p>
+      <form id="loginForm" class="auth-form">
+        <label id="nameField" hidden>Cómo querés que te llamemos<input id="authName" maxlength="60" autocomplete="name" placeholder="Tu nombre"></label>
+        <label>Correo electrónico<input id="authEmail" type="email" required autocomplete="email" placeholder="tu@correo.com"></label>
+        <label>Contraseña<input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="Mínimo 8 caracteres"></label>
+        <button class="primary-button auth-submit" id="authSubmit" type="submit">Iniciar sesión</button>
+      </form>
+      <form id="recoveryForm" class="auth-form" hidden>
+        <label>Nueva contraseña<input id="newPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres"></label>
+        <label>Repetí la nueva contraseña<input id="confirmPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Volvé a escribirla"></label>
+        <button class="primary-button auth-submit" id="recoverySubmit" type="submit">Guardar nueva contraseña</button>
+      </form>
+      <button class="auth-switch" id="authSwitch" type="button">¿No tenés cuenta? Registrate</button>
+      <button class="auth-switch" id="forgotPassword" type="button">Olvidé mi contraseña</button>
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+      <small>Tu diario y tus recuerdos son privados.</small>
+    </div>
+  </section>
+
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true" id="ambient"></div>
+
+  <section class="intro" id="intro" aria-label="Bienvenida">
+    <div class="intro-stars" aria-hidden="true">✳　⋆　✦　✧　❋</div>
+    <div class="intro-card">
+      <span class="eyebrow">MI ESPACIO, MIS COSAS</span>
+      <div class="intro-flower" aria-hidden="true">✿</div>
+      <h1>Mi<br><em>archivo.</em></h1>
+      <p>Para guardar mis cosas y listo.</p>
+      <button class="enter-button" id="enterButton">Entrar <span>↗</span></button>
+      <span class="intro-date" id="todayIntro"></span>
+    </div>
+    <span class="intro-note note-left">hecho por mí</span>
+    <span class="intro-note note-right">mi espacio personal</span>
+  </section>
+
+  <div class="site-shell" id="siteShell" aria-hidden="true">
+    <header class="topbar">
+      <a class="brand" href="#inicio" data-section="inicio"><span class="brand-mark">✳</span><span>mi archivo<small>mis cosas · a mi manera</small></span></a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#inicio" data-section="inicio" class="nav-link active">Inicio</a>
+        <a href="#diario" data-section="diario" class="nav-link">Diario</a>
+        <a href="#biblioteca" data-section="biblioteca" class="nav-link">Biblioteca</a>
+        <a href="#fotos" data-section="fotos" class="nav-link">Fotografías</a>
+      </nav>
+      <button class="logout-button" id="logoutButton" type="button" hidden>Salir</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+      <a href="#inicio" data-section="inicio">✳ Inicio</a>
+      <a href="#diario" data-section="diario">✎ Diario</a>
+      <a href="#biblioteca" data-section="biblioteca">▤ Biblioteca</a>
+      <a href="#fotos" data-section="fotos">▧ Fotografías</a>
+    </nav>
+
+    <main>
+      <section class="view active-view" id="inicio">
+        <div class="home-heading">
+          <div>
+            <span class="eyebrow">BIENVENIDA A MI ESPACIO</span>
+            <h2>Bueno,<br><em>acá estoy.</em></h2>
+            <p class="intro-copy">Acá voy guardando mis cosas: lo que escribo, los libros que leo y las fotos que me gustan. Básicamente, todo lo mío en un solo lugar.</p>
+          </div>
+          <div class="date-stamp"><span>HOY ES</span><strong id="todayLong"></strong><i>✿</i></div>
+        </div>
+
+        <div class="home-collage">
+          <article class="welcome-paper paper-card">
+            <span class="tape"></span>
+            <span class="hand-label">una nota mía</span>
+            <h3>Un espacio para<br>anotar cualquier cosa.</h3>
+            <p contenteditable="true" data-note="welcome" class="editable-note" spellcheck="true">Escribí lo que quieras. Una idea, algo que pasó o cualquier cosa que se te ocurra...</p>
+            <span class="paper-sign">— yo</span>
+          </article>
+          <article class="snapshot-card">
+            <div class="snapshot-image"><span>✿</span><small>mis fotos<br>van acá</small></div>
+            <p>fotos y momentos <span>♡</span></p>
+          </article>
+          <article class="little-list paper-card">
+            <span class="hand-label">cosas que me gustan</span>
+            <ul contenteditable="true" data-note="happy" class="editable-note">
+              <li>Escuchar música</li><li>Mis libros</li><li>Pasar tiempo tranqui</li>
+            </ul>
+            <span class="tiny-doodle">✧ ✿ ✧</span>
+          </article>
+          <article class="quote-card">
+            <span>“</span>
+            <p contenteditable="true" data-note="quote" class="editable-note">Una frase que me guste o que quiera guardar.</p>
+            <small>una frase y ya</small>
+          </article>
+        </div>
+
+        <div class="quick-links">
+          <a href="#diario" data-section="diario"><span class="quick-icon">✎</span><span><b>Mi diario</b><small>Escribir lo que pinte</small></span><i>↗</i></a>
+          <a href="#biblioteca" data-section="biblioteca"><span class="quick-icon">▤</span><span><b>Mis libros</b><small>Los que leí y los que quiero leer</small></span><i>↗</i></a>
+          <a href="#fotos" data-section="fotos"><span class="quick-icon">▧</span><span><b>Mis fotos</b><small>Para tenerlas guardadas</small></span><i>↗</i></a>
+        </div>
+        <p class="bottom-whisper">no tiene que ser algo importante para guardarlo acá <span>✳</span></p>
+      </section>
+
+      <section class="view" id="diario">
+        <div class="section-heading">
+          <div><span class="eyebrow">MI DIARIO</span><h2>Lo que <em>tengo para contar.</em></h2><p>Para escribir lo que me pasa, lo que pienso o cualquier cosa. Sin vueltas.</p></div>
+          <div class="section-flower">✿</div>
+        </div>
+        <div class="journal-toolbar">
+          <div class="page-count" id="pageCount">PÁGINA 01</div>
+          <div class="journal-actions">
+            <span class="save-status" id="saveStatus">● Guardado localmente</span>
+            <button class="small-button" id="newEntry">＋ Nueva página</button>
+            <button class="small-button danger-quiet" id="deleteEntry">Eliminar</button>
+          </div>
+        </div>
+        <div class="book-stage">
+          <div class="book" id="book">
+            <div class="book-cover" id="bookCover">
+              <div class="cover-inner">
+                <span class="cover-top">APUNTES PERSONALES</span>
+                <div class="cover-flower">✿</div>
+                <h3>Mis notas</h3>
+                <p>cosas que quiero guardar</p>
+                <span class="cover-bottom">VOL. I · SIN FECHA DE CIERRE</span>
+              </div>
+            </div>
+            <div class="book-pages">
+              <article class="journal-page left-page">
+                <div class="page-decoration">✳</div>
+                <span class="page-kicker">PÁGINA PERSONAL</span>
+                <h3>Bueno,<br>¿qué pasó?</h3>
+                <p class="page-prompt">Escribí como te salga. No hace falta que quede perfecto.</p>
+                <div class="margin-doodle">♡</div>
+                <span class="page-number">— ✿ —</span>
+              </article>
+              <article class="journal-page right-page" id="journalRight">
+                <div class="journal-meta"><input type="date" id="entryDate" aria-label="Fecha de la entrada"><span id="entryNumber">01 / 01</span></div>
+                <input class="journal-title" id="entryTitle" placeholder="¿Qué título le pongo?" maxlength="90" aria-label="Título de la entrada">
+                <textarea class="journal-body" id="entryBody" placeholder="Bueno, hoy..." aria-label="Escribí tu entrada"></textarea>
+                <div class="journal-bottom"><label class="photo-attach">＋ <span>Agregar una foto</span><input type="file" id="entryPhoto" accept="image/*"></label><span>escrito por mí</span></div>
+                <div id="entryPhotoPreview" class="entry-photo-preview"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="book-controls">
+          <button class="page-button" id="prevEntry" aria-label="Entrada anterior">← Anterior</button>
+          <span class="page-dots" id="pageDots">✧</span>
+          <button class="page-button" id="nextEntry" aria-label="Entrada siguiente">Siguiente →</button>
+        </div>
+        <p class="journal-hint">Se guarda automáticamente en tu cuenta y podés volver cuando quieras. <span>✎</span></p>
+      </section>
+
+      <section class="view" id="biblioteca">
+        <div class="section-heading">
+          <div><span class="eyebrow">MIS LIBROS</span><h2>Libros que <em>tengo por ahí.</em></h2><p>Los que ya leí, los que estoy leyendo y los que tengo pendientes.</p></div>
+          <button class="primary-button" id="addBook">＋ Agregar un libro</button>
+        </div>
+        <div class="shelf-intro"><span>ESTANTERÍA PERSONAL</span><span id="bookTotal">0 LIBROS</span></div>
+        <div class="bookshelf" id="bookshelf"><div class="empty-state"><span>▤</span><h3>Todavía no agregué libros.</h3><p>Cuando quieras, sumá alguno a la lista.</p></div></div>
+        <div class="library-footnote">mi lista de libros, para no perderme ninguno <span>✳</span></div>
+      </section>
+
+      <section class="view" id="fotos">
+        <div class="section-heading">
+          <div><span class="eyebrow">MIS FOTOS</span><h2>Fotos y <em>momentos.</em></h2><p>Fotos que quiero tener guardadas, porque sí o porque significan algo.</p></div>
+          <button class="primary-button" id="addPhotos">＋ Agregar fotografías</button>
+          <input type="file" id="photoFiles" accept="image/*" multiple hidden>
+        </div>
+        <div class="album-caption"><span>RECORTES DE MI VIDA</span><span id="photoTotal">0 RECUERDOS</span></div>
+        <div class="photo-wall" id="photoWall"><div class="empty-state"><span>▧</span><h3>Todavía no hay fotos.</h3><p>Agregá las que quieras y armá tu propio álbum.</p></div></div>
+        <p class="album-note">mis fotos, todas en el mismo lugar <span>♡</span></p>
+      </section>
+    </main>
+
+    <footer><span>✳ mi archivo</span><span>hecho a mi manera</span><span id="footerYear"></span></footer>
+  </div>
+
+  <dialog class="modal" id="bookModal">
+    <form method="dialog" class="modal-card" id="bookForm">
+      <button class="modal-close" aria-label="Cerrar">×</button>
+      <span class="eyebrow">NUEVO INGRESO EN LA ESTANTERÍA</span>
+      <h2 id="bookModalTitle">Agregar un libro</h2>
+      <input type="hidden" id="bookId">
+      <label>Nombre del libro<input id="bookName" required maxlength="120" placeholder="Título"></label>
+      <label>Autor<input id="bookAuthor" maxlength="100" placeholder="Nombre del autor"></label>
+      <label>Portada (imagen desde tu dispositivo)<input id="bookCoverFile" type="file" accept="image/*"></label>
+      <label>Género<input id="bookGenre" maxlength="60" placeholder="Novela, fantasía, poesía..."></label>
+      <label>Mi opinión<textarea id="bookOpinion" rows="3" placeholder="¿Qué me pareció? ¿Me gustó o no?"></textarea></label>
+      <label>Mis notas<textarea id="bookNotes" rows="5" placeholder="Anotá personajes, ideas, capítulos, detalles o lo que quieras recordar de este libro..."></textarea></label>
+      <label>Frase favorita<textarea id="bookQuote" rows="2" placeholder="Una frase que me haya gustado..."></textarea></label>
+      <div class="form-row">
+        <label>Puntuación<select id="bookRating"><option value="">Sin puntuación</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>Estado<select id="bookStatus"><option>Quiero leerlo</option><option>Leyendo</option><option>Terminado</option></select></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="text-button" id="cancelBook">Cancelar</button><button type="submit" class="primary-button">Guardar libro</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="bookDetailModal">
+    <div class="modal-card detail-card">
+      <button class="modal-close" id="closeBookDetail" aria-label="Cerrar">×</button>
+      <div id="bookDetailContent"></div>
+      <div class="modal-actions"><button class="text-button" id="editBook">Editar</button><button class="text-button danger-text" id="removeBook">Eliminar</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="photoModal">
+    <form method="dialog" class="modal-card" id="photoForm">
+      <button class="modal-close" aria-label="Cerrar">×</button>
+      <span class="eyebrow">UN RECUERDO NUEVO</span><h2>Guardar fotografía</h2>
+      <input type="hidden" id="photoId">
+      <div id="photoEditPreview" class="photo-edit-preview"></div>
+      <label>Título<input id="photoTitle" maxlength="100" placeholder="¿Qué estaba pasando acá?"></label>
+      <label>Descripción<textarea id="photoDescription" rows="3" placeholder="Contá un poquito de esta foto..."></textarea></label>
+      <label>Fecha<input type="date" id="photoDate"></label>
+      <label id="photoUploadLabel">Elegir imagen<input type="file" id="photoReplacement" accept="image/*"></label>
+      <div class="modal-actions"><button type="button" class="text-button danger-text" id="deletePhoto" hidden>Eliminar</button><button type="button" class="text-button" id="cancelPhoto">Cancelar</button><button type="submit" class="primary-button">Guardar recuerdo</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="closeLightbox" aria-label="Cerrar">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Fotografía anterior">←</button>
+    <img id="lightboxImage" alt="Fotografía seleccionada">
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Fotografía siguiente">→</button>
+    <p id="lightboxCaption"></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="cloud.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
